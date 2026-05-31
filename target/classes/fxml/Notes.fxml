@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ci.cotenotes.cotenotes.NotesController"
+            style="-fx-background-color: #F4F6F9;">
+
+    <!-- ══ EN-TÊTE ══ -->
+    <top>
+        <VBox style="-fx-background-color: #1F4E79; -fx-padding: 16 30;">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblTitreNotes"
+                           text="Saisie des notes"
+                           style="-fx-text-fill: white; -fx-font-size: 20px;
+                                  -fx-font-weight: bold;"/>
+                    <Label fx:id="lblSousTitreNotes" text=""
+                           style="-fx-text-fill: #90CAF9; -fx-font-size: 12px;"/>
+                </VBox>
+                <Button text="+ Ajouter évaluation"
+                        onAction="#ajouterEvaluation"
+                        style="-fx-background-color: #2E75B6; -fx-text-fill: white;
+                               -fx-font-size: 12px; -fx-padding: 8 16;
+                               -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Button text="📄 Export PDF"
+                        onAction="#exporterPdf"
+                        style="-fx-background-color: #C55A11; -fx-text-fill: white;
+                               -fx-font-size: 12px; -fx-padding: 8 16;
+                               -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Button text="📊 Export Excel"
+                        onAction="#exporterExcel"
+                        style="-fx-background-color: #1A6B3A; -fx-text-fill: white;
+                               -fx-font-size: 12px; -fx-padding: 8 16;
+                               -fx-background-radius: 6; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ══ CONTENU ══ -->
+    <center>
+        <VBox style="-fx-padding: 20;" spacing="12">
+
+            <!-- Tableau des notes -->
+            <VBox style="-fx-background-color: white; -fx-padding: 16;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(gaussian, #CCCCCC, 6, 0, 0, 2);"
+                  VBox.vgrow="ALWAYS">
+
+                <Label text="💡 Cliquez sur une cellule pour saisir ou modifier une note (0–20)"
+                       style="-fx-font-size: 11px; -fx-text-fill: #888888;
+                              -fx-padding: 0 0 10 0;"/>
+
+                <TableView fx:id="tableNotes" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: transparent;
+                                  -fx-border-color: transparent;">
+                    <placeholder>
+                        <Label text="Aucun étudiant dans cet espace — ajoutez des étudiants d'abord"
+                               style="-fx-text-fill: #AAAAAA; -fx-font-size: 13px;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- Bouton retour -->
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="← Retour au tableau de bord"
+                        onAction="#fermer"
+                        style="-fx-background-color: transparent; -fx-text-fill: #1F4E79;
+                               -fx-font-size: 12px; -fx-padding: 8 16;
+                               -fx-cursor: hand; -fx-border-color: #1F4E79;
+                               -fx-border-radius: 6; -fx-background-radius: 6;"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

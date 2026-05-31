@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ci.cotenotes.cotenotes.CoursFormController"
+      style="-fx-background-color: #F4F6F9;"
+      spacing="0">
+
+    <!-- EN-TÊTE -->
+    <VBox style="-fx-background-color: #1F4E79; -fx-padding: 20 30;">
+        <Label fx:id="lblTitre" text="Nouvelle matière"
+               style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Label text="Créez la matière puis assignez-la à une classe"
+               style="-fx-text-fill: #90CAF9; -fx-font-size: 12px;"/>
+    </VBox>
+
+    <VBox style="-fx-padding: 30;" spacing="20" VBox.vgrow="ALWAYS">
+
+        <!-- Nom de la matière -->
+        <VBox spacing="6">
+            <Label text="Nom de la matière *"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <TextField fx:id="txtNomCours"
+                       promptText="Ex: Mathématiques, Physique-Chimie…"
+                       style="-fx-font-size: 13px; -fx-padding: 10;
+                              -fx-background-radius: 6;
+                              -fx-border-color: #CCCCCC; -fx-border-radius: 6;"/>
+            <Label fx:id="errNomCours" text=""
+                   style="-fx-text-fill: #C00000; -fx-font-size: 11px;"/>
+        </VBox>
+
+        <!-- Volume horaire -->
+        <VBox spacing="6">
+            <Label text="Volume horaire hebdomadaire (heures)"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <TextField fx:id="txtVolumeHoraire" promptText="Ex: 4"
+                       style="-fx-font-size: 13px; -fx-padding: 10;
+                              -fx-background-radius: 6;
+                              -fx-border-color: #CCCCCC; -fx-border-radius: 6;
+                              -fx-max-width: 150px;"/>
+        </VBox>
+
+        <!-- Séparateur -->
+        <Separator/>
+
+        <!-- Assigner à une classe -->
+        <VBox spacing="6">
+            <Label text="Assigner à une classe *"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="cmbClasse"
+                          promptText="Sélectionner une classe"
+                          style="-fx-font-size: 13px; -fx-padding: 6;
+                                 -fx-background-radius: 6;"
+                          HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                <Button text="+ Nouvelle classe"
+                        onAction="#nouvelleClasse"
+                        style="-fx-background-color: #E8F4FD; -fx-text-fill: #1F4E79;
+                               -fx-font-size: 12px; -fx-padding: 8 14;
+                               -fx-background-radius: 6; -fx-cursor: hand;
+                               -fx-border-color: #2E75B6; -fx-border-radius: 6;"/>
+            </HBox>
+            <Label fx:id="errClasse" text=""
+                   style="-fx-text-fill: #C00000; -fx-font-size: 11px;"/>
+        </VBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Boutons -->
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Annuler" onAction="#annuler"
+                    style="-fx-background-color: white; -fx-text-fill: #555;
+                           -fx-font-size: 13px; -fx-padding: 10 24;
+                           -fx-background-radius: 6; -fx-cursor: hand;
+                           -fx-border-color: #CCCCCC; -fx-border-radius: 6;"/>
+            <Button text="✔  Enregistrer" onAction="#enregistrer"
+                    style="-fx-background-color: #1F4E79; -fx-text-fill: white;
+                           -fx-font-size: 13px; -fx-padding: 10 24;
+                           -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+
+    </VBox>
+</VBox>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ci.cotenotes.cotenotes.DashboardController"
+            style="-fx-background-color: #F4F6F9;">
+
+    <!-- ══ BARRE LATÉRALE GAUCHE ══ -->
+    <left>
+        <VBox style="-fx-background-color: #1F4E79; -fx-min-width: 220px; -fx-padding: 0;">
+
+<!-- Logo / Titre -->
+<VBox style="-fx-padding: 20 20 15 20; -fx-alignment: center;" spacing="8">
+    <ImageView fx:id="logoView"
+               fitWidth="70" fitHeight="76"
+               preserveRatio="true"/>
+    <Label text="CôteNotes"
+           style="-fx-text-fill: white; -fx-font-size: 20px;
+                  -fx-font-weight: bold;"/>
+    <Label text="Gestion des notes"
+           style="-fx-text-fill: #90CAF9; -fx-font-size: 11px;"/>
+</VBox>
+
+            <!-- Séparateur -->
+            <Separator style="-fx-background-color: #2E75B6;"/>
+
+            <!-- Menu navigation -->
+            <VBox style="-fx-padding: 10 0 0 0;" spacing="4">
+                <Button fx:id="btnDashboard" text="🏠  Tableau de bord"
+                        onAction="#afficherDashboard"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #2E75B6; -fx-text-fill: white;
+                               -fx-font-size: 13px; -fx-padding: 12 20; -fx-alignment: center-left;
+                               -fx-border-color: transparent; -fx-cursor: hand;"/>
+                <Button fx:id="btnCours" text="📚  Mes cours"
+                        onAction="#afficherCours"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: transparent; -fx-text-fill: #90CAF9;
+                               -fx-font-size: 13px; -fx-padding: 12 20; -fx-alignment: center-left;
+                               -fx-border-color: transparent; -fx-cursor: hand;"/>
+                <Button fx:id="btnEtudiants" text="👥  Étudiants"
+                        onAction="#afficherEtudiants"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: transparent; -fx-text-fill: #90CAF9;
+                               -fx-font-size: 13px; -fx-padding: 12 20; -fx-alignment: center-left;
+                               -fx-border-color: transparent; -fx-cursor: hand;"/>
+                <Button fx:id="btnNotes" text="📝  Saisie des notes"
+                        onAction="#afficherNotes"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: transparent; -fx-text-fill: #90CAF9;
+                               -fx-font-size: 13px; -fx-padding: 12 20; -fx-alignment: center-left;
+                               -fx-border-color: transparent; -fx-cursor: hand;"/>
+            </VBox>
+
+            <!-- Spacer -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Profil en bas -->
+            <!-- Spacer -->
+<Region VBox.vgrow="ALWAYS"/>
+
+<!-- Profil en bas -->
+<VBox style="-fx-padding: 15 20; -fx-background-color: #163A5F;
+             -fx-cursor: hand;"
+      onMouseClicked="#ouvrirProfil">
+    <Label text="👤  Enseignant"
+           style="-fx-text-fill: #90CAF9; -fx-font-size: 12px;"/>
+    <Label fx:id="lblNomEnseignant" text="Cliquez pour éditer"
+           style="-fx-text-fill: white; -fx-font-size: 13px;
+                  -fx-font-weight: bold;"/>
+</VBox>
+        </VBox>
+    </left>
+
+    <!-- ══ CONTENU PRINCIPAL ══ -->
+    <center>
+        <VBox style="-fx-padding: 30;" spacing="20">
+
+            <!-- Titre page -->
+            <VBox spacing="4">
+                <Label text="Tableau de bord"
+                       style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1F4E79;"/>
+                <Label fx:id="lblDate"
+                       style="-fx-font-size: 13px; -fx-text-fill: #888888;"/>
+            </VBox>
+
+            <!-- Cartes statistiques -->
+            <HBox spacing="16">
+                <!-- Carte Classes -->
+                <VBox style="-fx-background-color: white; -fx-padding: 20;
+                             -fx-background-radius: 10; -fx-min-width: 160px;
+                             -fx-effect: dropshadow(gaussian, #CCCCCC, 6, 0, 0, 2);"
+                      spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="🏫  Classes"
+                           style="-fx-font-size: 12px; -fx-text-fill: #888888;"/>
+                    <Label fx:id="lblNbClasses" text="0"
+                           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1F4E79;"/>
+                    <Label text="classes actives"
+                           style="-fx-font-size: 11px; -fx-text-fill: #AAAAAA;"/>
+                </VBox>
+
+                <!-- Carte Cours -->
+                <VBox style="-fx-background-color: white; -fx-padding: 20;
+                             -fx-background-radius: 10; -fx-min-width: 160px;
+                             -fx-effect: dropshadow(gaussian, #CCCCCC, 6, 0, 0, 2);"
+                      spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="📚  Cours"
+                           style="-fx-font-size: 12px; -fx-text-fill: #888888;"/>
+                    <Label fx:id="lblNbCours" text="0"
+                           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2E75B6;"/>
+                    <Label text="cours créés"
+                           style="-fx-font-size: 11px; -fx-text-fill: #AAAAAA;"/>
+                </VBox>
+
+                <!-- Carte Étudiants -->
+                <VBox style="-fx-background-color: white; -fx-padding: 20;
+                             -fx-background-radius: 10; -fx-min-width: 160px;
+                             -fx-effect: dropshadow(gaussian, #CCCCCC, 6, 0, 0, 2);"
+                      spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="👥  Étudiants"
+                           style="-fx-font-size: 12px; -fx-text-fill: #888888;"/>
+                    <Label fx:id="lblNbEtudiants" text="0"
+                           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1A6B3A;"/>
+                    <Label text="étudiants inscrits"
+                           style="-fx-font-size: 11px; -fx-text-fill: #AAAAAA;"/>
+                </VBox>
+
+                <!-- Carte Évaluations -->
+                <VBox style="-fx-background-color: white; -fx-padding: 20;
+                             -fx-background-radius: 10; -fx-min-width: 160px;
+                             -fx-effect: dropshadow(gaussian, #CCCCCC, 6, 0, 0, 2);"
+                      spacing="8" HBox.hgrow="ALWAYS">
+                    <Label text="📝  Évaluations"
+                           style="-fx-font-size: 12px; -fx-text-fill: #888888;"/>
+                    <Label fx:id="lblNbEvaluations" text="0"
+                           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #C55A11;"/>
+                    <Label text="évaluations créées"
+                           style="-fx-font-size: 11px; -fx-text-fill: #AAAAAA;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Liste des cours récents -->
+            <VBox style="-fx-background-color: white; -fx-padding: 20;
+                         -fx-background-radius: 10;
+                         -fx-effect: dropshadow(gaussian, #CCCCCC, 6, 0, 0, 2);"
+                  spacing="12" VBox.vgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Mes cours"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1F4E79;"
+                           HBox.hgrow="ALWAYS"/>
+                    <Button text="+ Nouveau cours"
+                            onAction="#nouveauCours"
+                            style="-fx-background-color: #1F4E79; -fx-text-fill: white;
+                                   -fx-font-size: 12px; -fx-padding: 8 16;
+                                   -fx-background-radius: 6; -fx-cursor: hand;"/>
+                </HBox>
+
+                <Separator/>
+
+                <TableView fx:id="tableCours" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: transparent; -fx-border-color: transparent;">
+                    <columns>
+                        <TableColumn fx:id="colNomCours"    text="Cours"    prefWidth="200"/>
+                        <TableColumn fx:id="colClasse"      text="Classe"   prefWidth="150"/>
+                        <TableColumn fx:id="colVolume"      text="Vol. horaire" prefWidth="120"/>
+                        <TableColumn fx:id="colNbEtudiants" text="Étudiants"   prefWidth="100"/>
+                        <TableColumn fx:id="colActions"     text="Actions"     prefWidth="150"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun cours créé — cliquez sur '+ Nouveau cours'"
+                               style="-fx-text-fill: #AAAAAA; -fx-font-size: 13px;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>
